@@ -6,6 +6,7 @@
       self.nixosModules.myMachineHardware
       self.nixosModules.niri
       self.nixosModules.kitty
+      self.nixosModules.neovim
     ];
 
     nix.settings.experimental-features = [ "nix-command" "flakes" ];

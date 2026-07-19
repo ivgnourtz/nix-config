@@ -225,8 +225,8 @@
     "smoothScrollEnabled": true
   },
   "ui": {
-    "fontDefault": "Hack",
-    "fontFixed": "Hack",
+    "fontDefault": "SauceCodePro Nerd Font",
+    "fontFixed": "SauceCodePro Nerd Font",
     "fontDefaultScale": 1,
     "fontFixedScale": 1,
     "tooltipsEnabled": true,
