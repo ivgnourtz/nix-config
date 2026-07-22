@@ -111,7 +111,6 @@
         vscode
         neovim
         kitty
-        git
         obsidian
        
          # File manager
@@ -153,6 +152,24 @@
         wl-clipboard
         trash-cli
 
+        mesa-demos
+        vulkan-tools
+
+        nodejs
+
+        pnpm
+        bun
+        git
+
+        typescript
+        biome
+        prettier
+
+        eslint
+
+        hyprpicker
+
+
     ];
 
     # turn on bluetooth
@@ -179,6 +196,21 @@
             enable = true;
         };
     };
+
+    programs.steam = {
+        enable = true;
+
+        remotePlay.openFirewall = true;
+        dedicatedServer.openFirewall = true;
+    };
+
+    hardware.graphics = {
+        enable = true;
+
+        enable32Bit = true;
+    };
+
+    services.power-profiles-daemon.enable = true;
 
     system.stateVersion = "26.05";
 

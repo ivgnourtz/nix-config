@@ -95,9 +95,9 @@
           "unreadBadgeColor": "none"
         },
         {
-          "compactMode": true,
+          "compactMode": false,
           "diskPath": "/",
-          "iconColor": "error",
+          "iconColor": "none",
           "id": "SystemMonitor",
           "showCpuCores": false,
           "showCpuFreq": false,
@@ -105,14 +105,14 @@
           "showCpuUsage": true,
           "showDiskAvailable": false,
           "showDiskUsage": true,
-          "showDiskUsageAsPercent": false,
+          "showDiskUsageAsPercent": true,
           "showGpuTemp": false,
           "showLoadAverage": false,
           "showMemoryAsPercent": false,
           "showMemoryUsage": true,
           "showNetworkStats": false,
           "showSwapUsage": false,
-          "textColor": "none",
+          "textColor": "error",
           "useMonospaceFont": true,
           "usePadding": false
         },

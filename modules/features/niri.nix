@@ -39,29 +39,76 @@
                 };
 
 
-                layout.gaps = 5;
+                # layout = {
+                #     gaps = 5;
+
+                #     focus-ring = {
+                #         enable = false;
+                #     };
+
+                #     border = {
+                #         enable = false;
+                #     };
+
+                    
+                # };
+
+                layout = {
+                    gaps = 1;
+
+                    focus-ring.off = _: { };
+                    # border.off = _: { };
+
+                    border = {
+                        width = 2;
+                        active-color = "#f0f0f0";
+                        inactive-color = "#464646";
+                    };
+
+
+                    # border.off = _: { };
+                    # preset-column-widths = [
+                    #     { proportion = 0.5; }
+                    #     { proportion = 0.666667; }
+                    # ];
+
+
+
+                    # Tắt shadow
+                    shadow.off = _: { };
+
+
+                    # Tắt các preset width nếu không dùng
+                    # preset-column-widths = [
+                    #   { proportion = 0.5; }
+                    #   { proportion = 0.666667; }
+                    # ];
+                };
+
+
+
 
                 outputs = {
 
                     "eDP-1" = {
-                        position = _: {
-                            props = {
-                                x = 0;
-                                y = 0;
-                            };
-                        };
+                        # position = _: {
+                        #     props = {
+                        #         x = 0;
+                        #         y = 0;
+                        #     };
+                        # };
                         hot-corners = {
                             off = _: { };
                         };
                     };
 
                     "HDMI-A-1" = {
-                        position = _: {
-                            props = {
-                                x = 1645;
-                                y = 0;
-                            };
-                        };
+                        # position = _: {
+                        #     props = {
+                        #         x = 1645;
+                        #         y = 0;
+                        #     };
+                        # };
                         hot-corners = {
                             off = _: { };
                         };
@@ -70,10 +117,10 @@
                 };
 
                 binds = {
-                    # "Mod+Return".spawn-sh = lib.getExe pkgs.kitty;
-                    # "Mod+Q".close-window = null;
+                    
                     "Mod+Space".spawn-sh = "${lib.getExe self'.packages.myNoctalia} ipc call launcher toggle";
-                
+                    "Mod+C".spawn-sh = "${lib.getExe pkgs.hyprpicker} -a";
+
                     # =========================
                     # Applications
                     # =========================
@@ -85,7 +132,6 @@
                     "Mod+Q".close-window = { };
                     "Mod+F".maximize-column = { };
                     "Mod+Shift+F".fullscreen-window = { };  
-                    # "Mod+Shift+F".toggle-window-floating = { };
   
                     # =========================
                     # Focus (Vim)
@@ -109,11 +155,30 @@
                     "Mod+Shift+J".move-window-down = { };
                     "Mod+Shift+K".move-window-up = { };
 
+
+                    # =========================
+                    # Move window to monitor
+                    # =========================
+                    # "Mod+Shift+Left".move-window-to-monitor-left = { };
+                    # "Mod+Shift+Right".move-window-to-monitor-right = { };
+                    # "Mod+Shift+Up".move-window-to-monitor-up = { };
+                    # "Mod+Shift+Down".move-window-to-monitor-down = { };
+
+
+                    # Focus monitor
+                    "Mod+Ctrl+H".focus-monitor-left = { };
+                    "Mod+Ctrl+L".focus-monitor-right = { };
+
+                    # Move window
+                    "Mod+Ctrl+J".move-window-to-monitor-left = { };
+                    "Mod+Ctrl+K".move-window-to-monitor-right = { };
+
+
                     # =========================
                     # Resize
                     # =========================
-                    "Mod+Ctrl+H".set-column-width = "-10%";
-                    "Mod+Ctrl+L".set-column-width = "+10%";
+                    "Mod+comma".set-column-width = "-10%";
+                    "Mod+period".set-column-width = "+10%";
 
                     # =========================
                     # Workspaces
@@ -138,6 +203,17 @@
                     "Mod+Shift+7".move-window-to-workspace = 7;
                     "Mod+Shift+8".move-window-to-workspace = 8;
                     "Mod+Shift+9".move-window-to-workspace = 9;
+
+
+                    # =========================
+                    # Screenshots
+                    # =========================
+
+                    "Mod+P".screenshot = { };
+
+                    # "Ctrl+Print".screenshot-screen = { };
+
+                    # "Alt+Print".screenshot-window = { };
 
                 
                 };
