@@ -3,10 +3,11 @@
   flake.nixosModules.myMachineConfiguration = { pkgs, lib, ... }: {
     # import any other modules from here
     imports = [
-      self.nixosModules.myMachineHardware
-      self.nixosModules.niri
-      self.nixosModules.kitty
-      self.nixosModules.neovim
+        self.nixosModules.myMachineHardware
+        self.nixosModules.niri
+        self.nixosModules.kitty
+        self.nixosModules.neovim
+        self.nixosModules.starship
     ];
 
     nix.settings.experimental-features = [ "nix-command" "flakes" ];
@@ -171,6 +172,8 @@
 
         protontricks
 
+        starship
+
     ];
 
     # turn on bluetooth
@@ -195,6 +198,9 @@
 
         fish = {
             enable = true;
+            interactiveShellInit = ''
+                ${lib.getExe self.packages.${pkgs.system}.myStarship} init fish | source
+            '';
         };
     };
 
