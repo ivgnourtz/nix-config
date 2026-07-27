@@ -53,6 +53,18 @@
                     
                 # };
 
+
+                # window-rules = [
+                #     {
+                #     matches = [
+                #         { app-id = "kitty"; }
+                #     ];
+
+                #     opacity = 0.90;
+                #     }
+                # ];
+
+
                 layout = {
                     gaps = 1;
 
