@@ -38,63 +38,15 @@
                     };
                 };
 
-
-                # layout = {
-                #     gaps = 5;
-
-                #     focus-ring = {
-                #         enable = false;
-                #     };
-
-                #     border = {
-                #         enable = false;
-                #     };
-
-                    
-                # };
-
-
-                # window-rules = [
-                #     {
-                #     matches = [
-                #         { app-id = "kitty"; }
-                #     ];
-
-                #     opacity = 0.90;
-                #     }
-                # ];
-
-
                 layout = {
-                    gaps = 1;
-
+                    gaps = 0;
+                     shadow.off = _: { };
                     focus-ring.off = _: { };
-                    # border.off = _: { };
-
                     border = {
-                        width = 2;
-                        active-color = "#f0f0f0";
-                        inactive-color = "#464646";
+                        width = 1;
+                        active-color = "#e4e4e4";
+                        inactive-color = "#000000";
                     };
-
-
-                    # border.off = _: { };
-                    # preset-column-widths = [
-                    #     { proportion = 0.5; }
-                    #     { proportion = 0.666667; }
-                    # ];
-
-
-
-                    # Tắt shadow
-                    shadow.off = _: { };
-
-
-                    # Tắt các preset width nếu không dùng
-                    # preset-column-widths = [
-                    #   { proportion = 0.5; }
-                    #   { proportion = 0.666667; }
-                    # ];
                 };
 
 

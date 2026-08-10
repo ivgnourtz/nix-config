@@ -1,7 +1,6 @@
 { self, inputs, ... }: {
 
   flake.nixosModules.myMachineConfiguration = { pkgs, lib, ... }: {
-    # import any other modules from here
     imports = [
         self.nixosModules.myMachineHardware
         self.nixosModules.niri
@@ -12,20 +11,16 @@
 
     nix.settings.experimental-features = [ "nix-command" "flakes" ];
 
-
-    # Bootloader.
     boot.loader.systemd-boot.enable = true;
+
     boot.loader.efi.canTouchEfiVariables = true;
 
     networking.hostName = "ivgnourtz";
 
-    # Enable networking
     networking.networkmanager.enable = true;
 
-    # Set your time zone.
     time.timeZone = "Asia/Ho_Chi_Minh";
 
-    # Select internationalisation properties.
     i18n.defaultLocale = "en_US.UTF-8";
 
     i18n.extraLocaleSettings = {
@@ -40,14 +35,12 @@
         LC_TIME = "vi_VN";
     };
 
-    # add fcitx5 input method unikey
     i18n.inputMethod = {
         enable = true;
         type = "fcitx5";
 
         fcitx5 = {
             waylandFrontend = true;
-
             addons = with pkgs; [
                 fcitx5-gtk
                 kdePackages.fcitx5-qt
@@ -64,24 +57,17 @@
         INPUT_METHOD = "fcitx";
     };
 
-    # Enable the X11 windowing system.
-    # You can disable this if you're only using the Wayland session.
     services.xserver.enable = true;
 
-    # Enable the KDE Plasma Desktop Environment.
     services.displayManager.sddm.enable = true;
-    # services.desktopManager.plasma6.enable = true;
 
-    # Configure keymap in X11
     services.xserver.xkb = {
         layout = "us";
         variant = "";
     };
 
-    # Enable CUPS to print documents.
     services.printing.enable = true;
 
-    # Enable sound with pipewire.
     services.pulseaudio.enable = false;
     security.rtkit.enable = true;
     services.pipewire = {
@@ -89,9 +75,9 @@
         alsa.enable = true;
         alsa.support32Bit = true;
         pulse.enable = true;
+        jack.enable = true;
     };
 
-    # Define a user account. Don't forget to set a password with ‘passwd’.
     users.users."ivgnourtz" = {
         isNormalUser = true;
         description = "ivgnourtz";
@@ -100,11 +86,8 @@
         shell = pkgs.fish;
     };
 
-    # Allow unfree packages
     nixpkgs.config.allowUnfree = true;
 
-    # List packages installed in system profile. To search, run:
-    # $ nix search wget
     environment.systemPackages = with pkgs; [
         inputs.zen-browser.packages.${pkgs.system}.default
         nerd-fonts.sauce-code-pro
@@ -173,13 +156,22 @@
         protontricks
 
         starship
+        libreoffice
+
+        fastfetch
 
     ];
 
-    # turn on bluetooth
     hardware.bluetooth = {
         enable = true;
         powerOnBoot = true;
+
+        settings = {
+            General = {
+                Experimental = true;
+                FastConnectable = true;
+            };
+        };
     };
 
      # turn on battery service
@@ -204,31 +196,49 @@
         };
     };
 
-    programs.steam = {
-        enable = true;
-
-        remotePlay.openFirewall = true;
-        dedicatedServer.openFirewall = true;
-    };
-
-    hardware.graphics = {
-        enable = true;
-
-        enable32Bit = true;
-    };
-
-    services.power-profiles-daemon.enable = true;
-
-
     nix.gc = {
         automatic = true;
         dates = "weekly";
-        options = "--delete-older-than 14d";
+        options = "--delete-older-than 7d";
     };
 
     nix.optimise = {
         automatic = true;
     };
+
+    # programs.steam = {
+    #     enable = true;
+    #     gamescopeSession.enable = true;
+    #     remotePlay.openFirewall = true;
+    #     dedicatedServer.openFirewall = true;
+    #     extraCompatPackages = with pkgs; [
+    #         proton-ge-bin
+    #     ];
+    # };
+
+    hardware.graphics = {
+        enable = true;
+        enable32Bit = true;
+    };
+
+    services.power-profiles-daemon.enable = true;
+
+    zramSwap = {
+        enable = true;
+        memoryPercent = 50;
+    };
+
+    hardware.enableRedistributableFirmware = true;
+
+    # services.scx = {
+    #     enable = true;
+    #     scheduler = "scx_bpfland";
+    # };
+
+    # boot.kernelPackages = pkgs.linuxPackages_latest;
+    # services.fstrim.enable = true;
+    # programs.gamemode.enable = true;
+    networking.networkmanager.wifi.powersave = false;
 
     system.stateVersion = "26.05";
 
