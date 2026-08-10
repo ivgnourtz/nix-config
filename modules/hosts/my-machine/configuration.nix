@@ -242,6 +242,11 @@
 
     system.stateVersion = "26.05";
 
+    # shutdown issue??
+    boot.blacklistedKernelModules = [
+        "sp5100_tco"
+    ];
+
 
   };
 }

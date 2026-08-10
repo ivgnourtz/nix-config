@@ -11,8 +11,6 @@
         packages.myNiri = inputs.wrapper-modules.wrappers.niri.wrap {
             inherit pkgs;
             
-            
-            
             settings = {
                 spawn-at-startup = [
                     (lib.getExe self'.packages.myNoctalia)
@@ -20,14 +18,11 @@
 
                 xwayland-satellite.path = lib.getExe pkgs.xwayland-satellite;
 
-                # input.keyboard.xkb.layout = "us";
-             
                 input = {
-
                     keyboard = {
                         xkb = {
-                        layout = "us";
-                        options = "grp:alt_shift_toggle,caps:escape";
+                            layout = "us";
+                            options = "caps:escape";
                         };
                         repeat-rate = 40;
                         repeat-delay = 250;
@@ -36,48 +31,53 @@
                     mouse = {
                         accel-profile = "flat";
                     };
+
+                    focus-follows-mouse = _: {
+                        props = {
+                            "max-scroll-amount" = "0%";
+                        };
+                    };
+
+
                 };
 
                 layout = {
                     gaps = 0;
-                     shadow.off = _: { };
+                    shadow.off = _: { };
                     focus-ring.off = _: { };
                     border = {
-                        width = 1;
+                        width = 5;
                         active-color = "#e4e4e4";
                         inactive-color = "#000000";
                     };
                 };
 
-
-
-
                 outputs = {
-
                     "eDP-1" = {
-                        # position = _: {
-                        #     props = {
-                        #         x = 0;
-                        #         y = 0;
-                        #     };
-                        # };
+                        position = _: {
+                            props = {
+                                x = 0;
+                                y = 0;
+                            };
+                        };
+
                         hot-corners = {
                             off = _: { };
                         };
                     };
 
                     "HDMI-A-1" = {
-                        # position = _: {
-                        #     props = {
-                        #         x = 1645;
-                        #         y = 0;
-                        #     };
-                        # };
+                        position = _: {
+                            props = {
+                                x = 1646; # change 1645 to 1646 because of overlap monitor issue
+                                y = 0;
+                            };
+                        };
+
                         hot-corners = {
                             off = _: { };
                         };
                     };
-
                 };
 
                 binds = {
