@@ -16,26 +16,9 @@
                 add_newline = false;
                 command_timeout = 1000;
 
-                format = ''
-                    $os\
-                    $directory\
-                    $git_branch\
-                    $git_status\
-                    $git_state\
-                    $fill\
-                    $cmd_duration\
-                    $line_break\
-                    $character
-                '';
+                format = "$os$directory$git_branch$git_status$git_state$fill$cmd_duration$line_break$character";
 
-                right_format = ''
-                    $nix_shell\
-                    $nodejs\
-                    $rust\
-                    $golang\
-                    $python\
-                    $package
-                '';
+                right_format = "$nix_shell$nodejs$rust$golang$python$package";
 
                 fill.symbol = " ";
 
