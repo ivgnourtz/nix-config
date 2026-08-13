@@ -1,4 +1,4 @@
-{ seft, inputs, ... }: {
+{ self, inputs, ... }: {
 
     flake.nixosModules.myMachineHardware = {config, lib, pkgs, modulesPath, ... }: {
 

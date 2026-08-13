@@ -57,9 +57,10 @@
         INPUT_METHOD = "fcitx";
     };
 
-    services.xserver.enable = true;
-
-    services.displayManager.sddm.enable = true;
+    services.displayManager.sddm = {
+        enable = true;
+        wayland.enable = true;
+    };
 
     services.xserver.xkb = {
         layout = "us";
@@ -89,40 +90,52 @@
     nixpkgs.config.allowUnfree = true;
 
     environment.systemPackages = with pkgs; [
+
+        # Browser
         inputs.zen-browser.packages.${pkgs.system}.default
+
+        # Fonts
         nerd-fonts.sauce-code-pro
+
+        # Shell / Terminal
         fish
+
+        # Editor / IDE
         vscode
-        neovim
-        kitty
+
+        # Productivity
         obsidian
-       
-         # File manager
+        libreoffice
+
+        # File Managers
         yazi
-        kdePackages.dolphin
-        kdePackages.ark
+        thunar
+        thunar-volman
+        xarchiver
 
-        # Search
-        fd
-        ripgrep
-        fzf
-        zoxide
+        # Thunar / GTK Integration
+        xfconf
+        tumbler
+        gdk-pixbuf
 
-        # Preview
+        # Image Viewer
+        loupe
+
+        # Preview / Media
         file
         bat
         eza
         tree
         imagemagick
         poppler
-        ffmpegthumbnailer
         ffmpeg
+        ffmpegthumbnailer
         mediainfo
         exiftool
         glow
         jq
 
-        # Archive
+        # Archives
         p7zip
         zip
         unzip
@@ -131,35 +144,52 @@
         bzip2
         zstd
         ouch
+        unrar
 
-        # Clipboard & Trash
+        # Search / Navigation
+        fd
+        ripgrep
+        fzf
+        zoxide
+
+        # Clipboard / Trash
         wl-clipboard
         trash-cli
 
+        # Graphics / GPU
         mesa-demos
         vulkan-tools
+        hyprpicker
 
+        # Development - Runtime
         nodejs
-
         pnpm
         bun
-        git
 
+        # Development - Languages / Tooling
         typescript
         biome
         prettier
-
         eslint
 
-        hyprpicker
+        # Version Control
+        git
 
+        # Gaming
         protontricks
 
-        starship
-        libreoffice
-
+        # System / Utilities
         fastfetch
+        glib
 
+        opencode
+        python3
+        claude-code
+        llama-cpp
+    ];
+
+    environment.pathsToLink = [
+        "share/thumbnailers"
     ];
 
     hardware.bluetooth = {
@@ -243,9 +273,31 @@
     system.stateVersion = "26.05";
 
     # shutdown issue??
-    boot.blacklistedKernelModules = [
-        "sp5100_tco"
-    ];
+    # boot.blacklistedKernelModules = [
+    #     "sp5100_tco"
+    # ];
+
+    xdg.mime.defaultApplications = {
+        "image/png" = "org.gnome.Loupe.desktop";
+        "image/jpeg" = "org.gnome.Loupe.desktop";
+        "image/webp" = "org.gnome.Loupe.desktop";
+        "image/gif" = "org.gnome.Loupe.desktop";
+        "image/bmp" = "org.gnome.Loupe.desktop";
+        "image/tiff" = "org.gnome.Loupe.desktop";
+        "image/svg+xml" = "org.gnome.Loupe.desktop";
+    };
+
+    # services.ollama = {
+    #     enable = true;
+    #     package = pkgs.ollama-rocm;
+
+    #     environmentVariables = {
+    #         OLLAMA_IGPU_ENABLE = "1";
+    #     };
+    # };
+
+    # boot.initrd.kernelModules = [ "amdgpu" ];
+    
 
 
   };
