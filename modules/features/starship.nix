@@ -46,7 +46,7 @@
                     style = "bold blue";
                     truncation_length = 3;
                     truncate_to_repo = true;
-                    home_symbol = "󰋜 ~";
+                    home_symbol = "/ivgnourtz";
                     read_only = "󰌾";
                     read_only_style = "bold red";
                 };

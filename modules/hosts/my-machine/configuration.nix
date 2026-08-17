@@ -89,13 +89,17 @@
 
     nixpkgs.config.allowUnfree = true;
 
+    fonts.packages = with pkgs; [
+        nerd-fonts.sauce-code-pro
+        maple-mono.truetype
+    ];
+
     environment.systemPackages = with pkgs; [
 
         # Browser
         inputs.zen-browser.packages.${pkgs.system}.default
 
-        # Fonts
-        nerd-fonts.sauce-code-pro
+       
 
         # Shell / Terminal
         fish
@@ -182,10 +186,13 @@
         fastfetch
         glib
 
+        
         opencode
         python3
         claude-code
         llama-cpp
+
+        via
     ];
 
     environment.pathsToLink = [
@@ -236,15 +243,15 @@
         automatic = true;
     };
 
-    # programs.steam = {
-    #     enable = true;
-    #     gamescopeSession.enable = true;
-    #     remotePlay.openFirewall = true;
-    #     dedicatedServer.openFirewall = true;
-    #     extraCompatPackages = with pkgs; [
-    #         proton-ge-bin
-    #     ];
-    # };
+    programs.steam = {
+        enable = true;
+        gamescopeSession.enable = true;
+        remotePlay.openFirewall = true;
+        dedicatedServer.openFirewall = true;
+        extraCompatPackages = with pkgs; [
+            proton-ge-bin
+        ];
+    };
 
     hardware.graphics = {
         enable = true;
@@ -260,14 +267,14 @@
 
     hardware.enableRedistributableFirmware = true;
 
-    # services.scx = {
-    #     enable = true;
-    #     scheduler = "scx_bpfland";
-    # };
+    services.scx = {
+        enable = true;
+        scheduler = "scx_bpfland";
+    };
 
     # boot.kernelPackages = pkgs.linuxPackages_latest;
-    # services.fstrim.enable = true;
-    # programs.gamemode.enable = true;
+    services.fstrim.enable = true;
+    programs.gamemode.enable = true;
     networking.networkmanager.wifi.powersave = false;
 
     system.stateVersion = "26.05";
@@ -289,7 +296,7 @@
 
     # services.ollama = {
     #     enable = true;
-    #     package = pkgs.ollama-rocm;
+    #     package = pkgs.ollama-vulkan;
 
     #     environmentVariables = {
     #         OLLAMA_IGPU_ENABLE = "1";

@@ -46,7 +46,7 @@
                     shadow.off = _: { };
                     focus-ring.off = _: { };
                     border = {
-                        width = 5;
+                        width = 2;
                         active-color = "#e4e4e4";
                         inactive-color = "#000000";
                     };
