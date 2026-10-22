@@ -15,8 +15,18 @@
                 spawn-at-startup = [
                     (lib.getExe self'.packages.myNoctalia)
                 ];
+                
 
                 xwayland-satellite.path = lib.getExe pkgs.xwayland-satellite;
+
+                window-rules = [
+                    {
+                        matches = [
+                            { app-id = "^obsidian$"; }
+                        ];
+                        open-focused = true;
+                    }
+                ];
 
                 input = {
                     keyboard = {
@@ -29,7 +39,13 @@
                     };
 
                     mouse = {
+                        accel-speed = 1;
                         accel-profile = "flat";
+                    };
+
+                    touchpad = {
+                        accel-speed = 1;
+                        accel-profile = "flat";   
                     };
 
                     focus-follows-mouse = _: {

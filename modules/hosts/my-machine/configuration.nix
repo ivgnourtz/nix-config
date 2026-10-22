@@ -16,7 +16,6 @@
     boot.loader.efi.canTouchEfiVariables = true;
 
     networking.hostName = "ivgnourtz";
-
     networking.networkmanager.enable = true;
 
     time.timeZone = "Asia/Ho_Chi_Minh";
@@ -94,11 +93,22 @@
         maple-mono.truetype
     ];
 
+    services.cloudflare-warp.enable = true;
+    services.resolved = {
+        enable = true;
+        dnssec = "false";
+        dnsovertls = "true";
+    };
+    networking.nameservers = [ "1.1.1.1#cloudflare-dns.com" "8.8.8.8#dns.google" ];
+
     environment.systemPackages = with pkgs; [
 
         # Browser
         inputs.zen-browser.packages.${pkgs.system}.default
 
+        pkgs.cloudflare-warp    
+
+        discord-ptb
        
 
         # Shell / Terminal
@@ -193,6 +203,9 @@
         llama-cpp
 
         via
+        btop
+        google-chrome
+        cliamp
     ];
 
     environment.pathsToLink = [
@@ -229,6 +242,7 @@
             enable = true;
             interactiveShellInit = ''
                 ${lib.getExe self.packages.${pkgs.system}.myStarship} init fish | source
+                source "$HOME/.config/vite-plus/env.fish"
             '';
         };
     };
@@ -305,7 +319,22 @@
 
     # boot.initrd.kernelModules = [ "amdgpu" ];
     
+    services.keyd = {
+        enable = true;
+        keyboards.default = {
+            ids = [ "0001:0001" ];
+            settings.main = {
+            capslock   = "leftcontrol";
+            enter      = "backspace";
+            rightshift = "enter";
+            };
+        };
+    };
 
+    services.libinput.enable = true;
+
+    programs.nix-ld.enable = true;
+ 
 
   };
 }
