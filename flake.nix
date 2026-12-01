@@ -14,6 +14,11 @@
 
     luciole.url = "github:noctalia-dev/luciole";
 
+    home-manager = {
+      url = "github:nix-community/home-manager";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
   };
 
   outputs = inputs: inputs.flake-parts.lib.mkFlake {

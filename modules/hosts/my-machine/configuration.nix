@@ -3,10 +3,12 @@
   flake.nixosModules.myMachineConfiguration = { pkgs, lib, ... }: {
     imports = [
         self.nixosModules.myMachineHardware
-        self.nixosModules.niri
-        self.nixosModules.kitty
-        self.nixosModules.neovim
-        self.nixosModules.starship
+        # self.nixosModules.niri
+        # self.nixosModules.kitty
+        # self.nixosModules.neovim
+        # self.nixosModules.starship
+
+        inputs.home-manager.nixosModules.home-manager
     ];
 
     nix.settings.experimental-features = [ "nix-command" "flakes" ];
@@ -244,8 +246,11 @@
 
         fish = {
             enable = true;
+            # interactiveShellInit = ''
+            #     ${lib.getExe self.packages.${pkgs.system}.myStarship} init fish | source
+            #     source "$HOME/.config/vite-plus/env.fish"
+            # '';
             interactiveShellInit = ''
-                ${lib.getExe self.packages.${pkgs.system}.myStarship} init fish | source
                 source "$HOME/.config/vite-plus/env.fish"
             '';
         };
@@ -344,6 +349,24 @@
         package = pkgs.gnome.gvfs;
     };
     
+    home-manager = {
+        useGlobalPkgs = true;
+        useUserPackages = true;
+
+        backupFileExtension = "hm-backup";
+
+        extraSpecialArgs = {
+            inherit inputs;
+            flakeSelf = self;
+        };
+
+        users.ivgnourtz = import ../../../home/ivgnourtz;
+    };
+
+    programs.niri = {
+        enable = true;
+        package = pkgs.niri;
+    };
 
   };
 }
