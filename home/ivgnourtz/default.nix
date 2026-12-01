@@ -1,13 +1,32 @@
- 
-{ pkgs, ... }:
+{ pkgs, inputs, ... }:
 
 {
   imports = [
     ./niri.nix
+    inputs.noctalia.homeModules.default
   ];
   home.username = "ivgnourtz";
   home.homeDirectory = "/home/ivgnourtz";
   home.stateVersion = "26.05";
+
+  # Noctalia
+  programs.noctalia = {
+    enable = true;
+    systemd.enable = false;
+
+    settings = builtins.fromTOML (
+      builtins.readFile ./noctalia/config.toml
+    );
+  };
+
+  # Fish
+  programs.fish = {
+    enable = true;
+
+    interactiveShellInit = ''
+      source "$HOME/.config/vite-plus/env.fish"
+    '';
+  };
 
   # Kitty
   programs.kitty = {

@@ -1,8 +1,8 @@
  
-{ pkgs, lib, flakeSelf, ... }:
+{ config, pkgs, lib, ... }:
 
 let
-  noctalia = lib.getExe flakeSelf.packages.${pkgs.stdenv.hostPlatform.system}.myNoctalia;
+  noctalia = lib.getExe config.programs.noctalia.package;
 in
 {
   wayland.windowManager.niri = {
@@ -50,7 +50,7 @@ in
       };
 
       binds = {
-        "Mod+Space".spawn-sh = noctalia + " ipc call launcher toggle";
+        "Mod+Space".spawn-sh = noctalia + " msg panel-toggle launcher";
         "Mod+C".spawn-sh = "${lib.getExe pkgs.hyprpicker} -a";
 
         "Mod+Return".spawn = ["kitty"];

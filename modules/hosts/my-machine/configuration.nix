@@ -250,9 +250,9 @@
             #     ${lib.getExe self.packages.${pkgs.system}.myStarship} init fish | source
             #     source "$HOME/.config/vite-plus/env.fish"
             # '';
-            interactiveShellInit = ''
-                source "$HOME/.config/vite-plus/env.fish"
-            '';
+            # interactiveShellInit = ''
+            #     source "$HOME/.config/vite-plus/env.fish"
+            # '';
         };
     };
 

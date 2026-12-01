@@ -136,19 +136,23 @@
         "type": "github"
       }
     },
-    "nixpkgs_3": {
+    "noctalia": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
       "locked": {
-        "lastModified": 1795095985,
-        "narHash": "sha256-DOTZsOOoEtOY0ysY9L6JzyDHZm4lGBr6P1bt1mFXcRw=",
-        "owner": "NixOS",
-        "repo": "nixpkgs",
-        "rev": "19cfded70b91ca0981373973c5b1efffdd4d6647",
+        "lastModified": 1796134768,
+        "narHash": "sha256-pDu+GVCRFKm17QlLS7MvDoRcEdM5RrR5JqSXH6Q7sqI=",
+        "owner": "noctalia-dev",
+        "repo": "noctalia",
+        "rev": "65ad12fdebd0afa9ca7e101048442e00f348667a",
         "type": "github"
       },
       "original": {
-        "owner": "NixOS",
-        "ref": "nixpkgs-unstable",
-        "repo": "nixpkgs",
+        "owner": "noctalia-dev",
+        "repo": "noctalia",
         "type": "github"
       }
     },
@@ -159,26 +163,8 @@
         "import-tree": "import-tree",
         "luciole": "luciole",
         "nixpkgs": "nixpkgs_2",
-        "wrapper-modules": "wrapper-modules",
+        "noctalia": "noctalia",
         "zen-browser": "zen-browser"
-      }
-    },
-    "wrapper-modules": {
-      "inputs": {
-        "nixpkgs": "nixpkgs_3"
-      },
-      "locked": {
-        "lastModified": 1795944429,
-        "narHash": "sha256-99m27qaukQ/o9YZfuINO74MfK3lFk3+HesgvYATZeZI=",
-        "owner": "BirdeeHub",
-        "repo": "nix-wrapper-modules",
-        "rev": "58ec472d2543308372934a74323efc0b5546922b",
-        "type": "github"
-      },
-      "original": {
-        "owner": "BirdeeHub",
-        "repo": "nix-wrapper-modules",
-        "type": "github"
       }
     },
     "zen-browser": {

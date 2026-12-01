@@ -1,0 +1,54 @@
+
+[bar]
+order = ["default"]
+
+[bar.default]
+enabled = true
+position = "top"
+auto_hide = false
+show_on_workspace_switch = true
+background_opacity = 1.0
+margin_ends = 0
+margin_edge = 0
+radius = 0
+thickness = 32
+font_family = "SauceCodePro NF"
+font_scale = 1.11
+widget_spacing = 0
+
+start = ["workspaces", "wallpaper", "launcher", "media"]
+center = ["clock", "date"]
+end = [
+  "tray",
+  "notifications",
+  "clipboard",
+  "volume",
+  "brightness",
+  "bluetooth",
+  "network",
+  "battery",
+  "session"
+]
+
+[dock]
+enabled = false
+position = "bottom"
+auto_hide = true
+
+[shell]
+font_family = "SauceCodePro NF"
+
+[theme]
+mode = "dark"
+shell_mode = "follow"
+source = "community"
+community_palette = "Monochrome"
+sync_color_scheme = true
+
+[wallpaper]
+enabled = true
+directory = "/home/ivgnourtz/Pictures/Wallpapers"
+fill_mode = "crop"
+
+[wallpaper.default]
+path = "/home/ivgnourtz/Pictures/Wallpapers/black-and-white-3840x2160-21293.jpg"

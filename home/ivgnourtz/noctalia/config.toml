@@ -1,0 +1,112 @@
+[bar]
+order = [ "default" ]
+
+    [bar.default]
+    auto_hide = false
+    background_opacity = 1.0
+    center = [ "clock", "date", "cpu" ]
+    enabled = true
+    end = [ "tray", "notifications", "clipboard", "volume", "brightness", "bluetooth", "network", "battery", "session" ]
+    font_family = "SauceCodePro NF"
+    font_scale = 1.1100000000000001
+    margin_edge = 0
+    margin_ends = 0
+    position = "top"
+    radius = 0
+    show_on_workspace_switch = true
+    start = [ "workspaces", "wallpaper", "launcher", "media" ]
+    thickness = 32
+    widget_spacing = 0
+
+[dock]
+auto_hide = true
+enabled = false
+position = "bottom"
+
+    [dock.monitor.HDMI-A-1]
+    enabled = false
+
+    [dock.monitor.eDP-1]
+    active_monitor_only = false
+    auto_hide = false
+    enabled = false
+    smart_auto_hide = false
+
+[lockscreen_widgets]
+enabled = false
+schema_version = 2
+widget_order = [ "lockscreen-login-box@eDP-1" ]
+
+    [lockscreen_widgets.grid]
+    cell_size = 16
+    major_interval = 4
+    visible = true
+
+    [lockscreen_widgets.widget."lockscreen-login-box@eDP-1"]
+    box_height = 196.0
+    box_width = 810.0
+    cx = 823.0
+    cy = 847.0
+    output = "eDP-1"
+    placement_height = 1029.0
+    placement_width = 1646.0
+    rotation = 0.0
+    type = "login_box"
+
+        [lockscreen_widgets.widget."lockscreen-login-box@eDP-1".settings]
+        background_color = "surface_container"
+        background_opacity = 0.88
+        background_radius = 12.0
+        center_password_text = false
+        input_opacity = 1.0
+        input_radius = 6.0
+        layout = "regular"
+        show_caps_lock = true
+        show_keyboard_layout = true
+        show_login_button = true
+        show_media = true
+        show_media_controls = true
+        show_password_reveal = true
+        show_session_buttons = true
+        show_unlock_hint = true
+        show_weather = true
+
+[shell]
+font_family = "SauceCodePro NF"
+
+[theme]
+community_palette = "Monochrome"
+mode = "dark"
+shell_mode = "follow"
+source = "community"
+sync_color_scheme = true
+
+[wallpaper]
+directory = "/home/ivgnourtz/Pictures/Wallpapers"
+enabled = true
+fill_mode = "crop"
+
+    [wallpaper.default]
+    path = "/home/ivgnourtz/Pictures/Wallpapers/black-and-white-3840x2160-21293.jpg"
+
+    [wallpaper.last]
+    path = "/home/ivgnourtz/Pictures/Wallpapers/black-and-white-3840x2160-21293.jpg"
+
+    [wallpaper.monitors.eDP-1]
+    path = "/home/ivgnourtz/Pictures/Wallpapers/black-and-white-3840x2160-21293.jpg"
+
+[widget.cpu]
+visualization = "none"
+
+[widget.date]
+format = "{:%d-%m-%y}"
+
+[widget.ram]
+visualization = "none"
+
+[widget.sysmon]
+stat = "disk_used_pct"
+visualization = "none"
+
+[widget.temp]
+visualization = "none"
