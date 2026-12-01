@@ -13,8 +13,8 @@
     "contentPadding": 2,
     "fontScale": 1.1099999999999999,
     "enableExclusionZoneInset": true,
-    "backgroundOpacity": 0.93,
-    "useSeparateOpacity": false,
+    "backgroundOpacity": 1,
+    "useSeparateOpacity": true,
     "marginVertical": 4,
     "marginHorizontal": 4,
     "frameThickness": 8,
@@ -49,7 +49,7 @@
           "unfocusedIconsOpacity": 1
         },
         {
-          "compactMode": false,
+          "compactMode": true,
           "hideMode": "hidden",
           "hideWhenIdle": false,
           "id": "MediaMini",
@@ -58,11 +58,40 @@
           "scrollingMode": "always",
           "showAlbumArt": true,
           "showArtistFirst": true,
-          "showProgressRing": false,
+          "showProgressRing": true,
           "showVisualizer": true,
           "textColor": "error",
           "useFixedWidth": false,
           "visualizerType": "linear"
+        },
+        {
+          "defaultSettings": {
+            "autoPaste": false,
+            "autoPasteDelay": 300,
+            "autoPasteOnRightClick": false,
+            "cardColors": {},
+            "customColors": {},
+            "enableTodoIntegration": false,
+            "fullscreenMode": false,
+            "hidePanelBackground": false,
+            "notecardsEnabled": true,
+            "panelHeight": 0,
+            "panelWidth": 1450,
+            "pincardsEnabled": true,
+            "showCloseButton": true
+          },
+          "id": "plugin:clipper"
+        },
+        {
+          "defaultSettings": {
+            "autoStartBreaks": false,
+            "autoStartWork": false,
+            "longBreakDuration": 15,
+            "sessionsBeforeLongBreak": 4,
+            "shortBreakDuration": 5,
+            "workDuration": 25
+          },
+          "id": "plugin:pomodoro"
         }
       ],
       "center": [
@@ -314,7 +343,7 @@
     "wallhavenResolutionMode": "atleast",
     "wallhavenResolutionWidth": "",
     "wallhavenResolutionHeight": "",
-    "sortOrder": "name",
+    "sortOrder": "date_desc",
     "favorites": [
       {
         "appearance": "dark",

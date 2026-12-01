@@ -48,12 +48,7 @@
                         accel-profile = "flat";   
                     };
 
-                    focus-follows-mouse = _: {
-                        props = {
-                            "max-scroll-amount" = "0%";
-                        };
-                    };
-
+                    focus-follows-mouse = _: { };
 
                 };
 
@@ -76,24 +71,25 @@
                                 y = 0;
                             };
                         };
-
+                        mode = "2880x1800@120";
+                        scale = 1.75;
                         hot-corners = {
                             off = _: { };
                         };
                     };
 
-                    "HDMI-A-1" = {
-                        position = _: {
-                            props = {
-                                x = 1646; # change 1645 to 1646 because of overlap monitor issue
-                                y = 0;
-                            };
-                        };
+                    # "HDMI-A-1" = {
+                    #     position = _: {
+                    #         props = {
+                    #             x = 1646; # change 1645 to 1646 because of overlap monitor issue
+                    #             y = 0;
+                    #         };
+                    #     };
 
-                        hot-corners = {
-                            off = _: { };
-                        };
-                    };
+                    #     hot-corners = {
+                    #         off = _: { };
+                    #     };
+                    # };
                 };
 
                 binds = {
@@ -116,6 +112,8 @@
                     # =========================
                     # Focus (Vim)
                     # =========================
+                    "Mod+MouseBack".focus-column-left = { };
+                    "Mod+MouseForward".focus-column-right = { };
                     "Mod+H".focus-column-left = { };
                     "Mod+L".focus-column-right = { };
                     "Mod+J".focus-window-down = { };
@@ -130,6 +128,8 @@
                     # =========================
                     # Move windows
                     # =========================
+                    "Mod+Shift+MouseBack".move-column-left = { };
+                    "Mod+Shift+MouseForward".move-column-right = { };
                     "Mod+Shift+H".move-column-left = { };
                     "Mod+Shift+L".move-column-right = { };
                     "Mod+Shift+J".move-window-down = { };

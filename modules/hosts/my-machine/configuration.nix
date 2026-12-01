@@ -105,6 +105,7 @@
 
         # Browser
         inputs.zen-browser.packages.${pkgs.system}.default
+        inputs.luciole.packages.${pkgs.system}.default
 
         pkgs.cloudflare-warp    
 
@@ -206,6 +207,9 @@
         btop
         google-chrome
         cliamp
+        superfile
+        posting 
+        pkgs.librewolf
     ];
 
     environment.pathsToLink = [
@@ -281,9 +285,9 @@
 
     hardware.enableRedistributableFirmware = true;
 
-    services.scx = {
+    services.scx-loader = {
         enable = true;
-        scheduler = "scx_bpfland";
+        config.default_sched = "scx_bpfland";
     };
 
     # boot.kernelPackages = pkgs.linuxPackages_latest;
@@ -334,7 +338,12 @@
     services.libinput.enable = true;
 
     programs.nix-ld.enable = true;
- 
+
+    services.gvfs = {
+        enable = true;
+        package = pkgs.gnome.gvfs;
+    };
+    
 
   };
 }
